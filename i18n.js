@@ -85,7 +85,7 @@
       "mon.h2": "モンスター紹介",
       "mon.lead": "自分の属性のカードで正解すると必殺技が発動！",
       "mon.fire.n": "炎角竜", "mon.fire.s": "竜炎弾", "mon.fire.d": "炎の追加ダメージ。",
-      "mon.ice.n": "霜尾狐", "mon.ice.s": "狐尾氷霜", "mon.ice.d": "相手を凍結させ、次のターンの時間を半分に。",
+      "mon.ice.n": "霜尾狐", "mon.ice.s": "霜狐ノ尾", "mon.ice.d": "相手を凍結させ、次のターンの時間を半分に。",
       "mon.wind.n": "嵐鷹", "mon.wind.s": "暴風裂刃", "mon.wind.d": "伏せカードをかき混ぜて、相手の記憶を乱す。",
       "mon.rock.n": "岩甲熊", "mon.rock.s": "岩鉄盾", "mon.rock.d": "次の攻撃を防いで、ダメージを跳ね返す。",
       "el.fire": "火", "el.ice": "氷", "el.wind": "風", "el.rock": "岩",
