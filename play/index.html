@@ -390,7 +390,7 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const rnd=n=>Math.floor(Math.random()*n);
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
 const calc=(a,b,o)=>{const M=Math.max(a,b),m=Math.min(a,b);if(o==='+')return a+b;if(o==='−')return M-m||null;if(o==='×')return a*b;return M%m===0?M/m:null};
-const expr=(a,b,o)=>(o==='−'||o==='÷')?`${Math.max(a,b)} ${o} ${Math.min(a,b)}`:`${a} ${o} ${b}`;
+const expr=(a,b,o)=>`${Math.max(a,b)} ${o} ${Math.min(a,b)}`;
 const cur=()=>S.players[S.turn];
 const foe=()=>S.players[1-S.turn];
 const own=p=>[p.m];
@@ -418,11 +418,13 @@ grid.addEventListener('pointerdown',e=>{
   if(!canFlip(i))return;
   e.preventDefault();padDown=null;
   flip(i);
-  if(S.picks.length===2&&!S.busy){S.padHold=true;const rd=S.rd;setTimeout(()=>{if(S.rd!==rd)return;S.padHold=false;renderPad()},280);startDrag(e)}
+  if(S.picks.length===2&&!S.busy)startDrag(e);
 });
 grid.addEventListener('click',e=>{if(e.detail!==0)return;const b=e.target.closest('.card');if(b&&canFlip(+b.dataset.i))flip(+b.dataset.i)});
 grid.addEventListener('contextmenu',e=>e.preventDefault());
 
+/* 翻牌動畫 0.3 秒，翻完再留一點時間看清第二張牌才跳出出招盤 */
+const PAD_DELAY=700;
 const pad=$('#pad'),gbox=$('#gbox');let D=null,padDown=null;
 const padReady=()=>S.picks.length===2&&!isAI()&&!S.busy&&!S.over&&!S.padHold;
 function layoutPad(){
@@ -434,8 +436,9 @@ function layoutPad(){
 function renderPad(){
   if(!S.cards||!padReady()){pad.classList.remove('show');D=null;return}
   const mine=own(cur()),hot=D&&D.op;
+  /* 一律大數在前（與 App 相同），避免看起來像負數 */
   let cs=S.picks.map(i=>S.cards[i]);
-  if((hot==='−'||hot==='÷')&&cs[0].v<cs[1].v)cs=[cs[1],cs[0]];
+  if(cs[0].v<cs[1].v)cs=[cs[1],cs[0]];
   const num=c=>`<span class="pn${mine.includes(c.e)?' mine':''}">${elChip(c.e)}${c.v}</span>`;
   const shown=`${num(cs[0])} <i>${hot&&hot!=='skip'?hot:'?'}</i> ${num(cs[1])}`;
   const sks=mine.filter(k=>S.picks.some(i=>S.cards[i].e===k)).map(sk);
@@ -530,7 +533,9 @@ function shuffleDown(n){
 }
 function flip(i){
   const c=S.cards[i];if(c.st!=='down')return;
-  c.st='up';remember(i);S.picks.push(i);render();
+  c.st='up';remember(i);S.picks.push(i);
+  if(S.picks.length===2&&!isAI()){S.padHold=true;const rd=S.rd;setTimeout(()=>{if(S.rd!==rd)return;S.padHold=false;renderPad()},PAD_DELAY)}
+  render();
   if(S.picks.length===2&&!isAI())msg(t('出招！'));
 }
 function showBreak(parts,total){
