@@ -1,6 +1,6 @@
 // FlipSum web demo: offline cache. Bump VERSION whenever play/index.html changes.
-const VERSION = 'fs-play-4';
-const FILES = ['./', './index.html', './manifest.webmanifest', '../img/icon-180.png', '../img/icon-512.png', '../img/favicon.png',
+const VERSION = 'fs-play-5';
+const FILES = ['./', './index.html', './manifest.webmanifest', '../img/icon-180.png', '../img/icon-512.png', '../img/favicon.png', '../img/badge-en.svg', '../img/badge-ja.svg',
   '../img/monster_fire.png', '../img/monster_ice.png', '../img/monster_wind.png', '../img/monster_rock.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(VERSION).then(c => c.addAll(FILES))); self.skipWaiting(); });
 self.addEventListener('activate', e => {
