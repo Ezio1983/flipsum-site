@@ -173,6 +173,8 @@ h2 { font-size: clamp(26px, 3.4vw, 36px); margin: 0 0 10px; font-weight: 800; }
 .footer-inner { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; }
 .footer-inner img { width: 96px; height: 96px; }
 .footer-text { color: var(--mute); font-size: 14px; margin: 0; }
+.footer-meta { display: flex; flex-direction: column; gap: 4px; }
+.footer-copy { color: var(--mute); font-size: 12px; margin: 0; opacity: .8; }
 .footer-links { margin-left: auto; display: flex; gap: 18px; flex-wrap: wrap; }
 .footer-links a { color: var(--mute); text-decoration: none; font-weight: 700; font-size: 14px; }
 .footer-links a:hover { color: var(--ink); }
