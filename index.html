@@ -194,5 +194,16 @@
   </footer>
 
   <script src="i18n.js?v=20261208"></script>
+  <script>
+    (function () {
+      var img = document.querySelector(".color-promo img");
+      function update() {
+        var l = (document.documentElement.lang || "en").slice(0, 2);
+        img.src = "coloring/img/blazehorn_done" + (l === "zh" ? "_zh" : l === "ja" ? "_ja" : "") + ".jpg";
+      }
+      new MutationObserver(update).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+      update();
+    })();
+  </script>
 </body>
 </html>

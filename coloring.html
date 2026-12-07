@@ -37,7 +37,7 @@
     <div class="container">
       <h1 data-i="color.h1">Free Monster Math Coloring Pages</h1>
       <p class="color-lead" data-i="color.lead">Solve each problem, then color by the answer to reveal a FlipSum monster. Each monster practices one operation. Free to print for home and classroom use.</p>
-      <p class="color-note" data-i="color.note">Every monster has three pages: Color by Number, a free coloring page, and an answer key. Pick A4 or US Letter. The worksheets are in English for now.</p>
+      <p class="color-note" data-i="color.note">Every monster has three pages: Color by Number, a free coloring page, and an answer key. Pick A4 or US Letter. Worksheets are also available in Traditional Chinese and Japanese.</p>
 
       <div class="color-grid">
         <article class="color-card">
@@ -140,5 +140,25 @@
     </div>
   </footer>
   <script src="i18n.js?v=20261208"></script>
+  <script>
+    // Worksheets in the page language: zh / ja are A4 only, English has A4 and US Letter.
+    (function () {
+      function update() {
+        var l = (document.documentElement.lang || "en").slice(0, 2);
+        var suf = l === "zh" ? "_zh" : l === "ja" ? "_ja" : "";
+        document.querySelectorAll(".color-card img").forEach(function (img) {
+          img.src = img.getAttribute("src").replace(/(_zh|_ja)?\.jpg$/, suf + ".jpg");
+        });
+        document.querySelectorAll(".color-card .dl a").forEach(function (a) {
+          var h = a.getAttribute("href").replace(/_(a4|letter)(_zh|_ja)?\.pdf$/, "");
+          var letter = /letter/.test(a.textContent.toLowerCase());
+          if (letter) { a.hidden = !!suf; a.href = h + "_letter.pdf"; }
+          else a.href = h + "_a4" + suf + ".pdf";
+        });
+      }
+      new MutationObserver(update).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+      update();
+    })();
+  </script>
 </body>
 </html>
